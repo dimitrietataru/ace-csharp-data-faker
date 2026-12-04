@@ -5,13 +5,13 @@ internal static partial class TypeExtensions
     private const string Of = "Of";
     private const string And = "And";
 
-    private static readonly IDictionary<string, string> cache = new Dictionary<string, string>();
+    private static readonly ConcurrentDictionary<string, string> cache = new();
 
     public static string GetFakerPropertyName(this Type type)
     {
         string key = type.FullName ?? throw new ArgumentException("Invalid type", nameof(type));
 
-        return cache.GetOrAdd(type.FullName, () => GetFakerExhaustiveNameInternal(type));
+        return cache.GetOrAdd(key, _ => GetFakerExhaustiveNameInternal(type));
     }
 
     private static string GetFakerExhaustiveNameInternal(this Type type)
